@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "description": "WLED discovery runs automatically. Restart the driver after saving.",
+  "fields": [
+    {
+      "id": "addresses",
+      "displayName": "Manual WLED addresses",
+      "description": "Comma-separated LAN IPv4 addresses or hostnames, for example 192.168.1.30, desk.local",
+      "type": "string",
+      "default": ""
+    }
+  ]
+}
