@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      MSBUILDDISABLENODEREUSE: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Wled.slnx
+      - run: dotnet build Wled.slnx -c Release --no-restore --disable-build-servers
+      - run: dotnet test --solution Wled.slnx -c Release --no-build
+      - run: ./package.ps1
+      - if: always()
+        run: dotnet build-server shutdown
