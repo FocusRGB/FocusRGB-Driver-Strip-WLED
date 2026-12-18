@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/FocusRgb.Driver.Wled.csproj" />
+  <Project Path="tests/FocusRgb.Driver.Wled.Tests.csproj" />
+</Solution>
