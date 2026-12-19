@@ -5,7 +5,10 @@ It supports FocusRGB plugin protocol 1.5, Windows x64 and ARM64, and the .NET 10
 
 ## Install and configure
 
-1. Use FocusRGB's custom ZIP installation with `FocusRGB-Driver-Strip-WLED.zip`. Enable the driver.
+If you have version 0.1.0, remove `driver-strip-wled` before installing `driver-wled`
+as a new plugin. The plugin ID changed in 0.1.1.
+
+1. Use FocusRGB's custom ZIP installation with `FocusRGB-Driver-WLED.zip`. Enable the driver.
 2. Keep the PC and controllers on the same multicast network for automatic discovery
    (`_wled._tcp.local.`). If multicast is blocked, open plugin settings and enter comma-separated
    IPv4 addresses or hostnames under **Manual WLED addresses**, for example `192.168.1.30, desk.local`.
