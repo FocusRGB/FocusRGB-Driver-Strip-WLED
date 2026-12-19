@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "driver-strip-wled",
-  "version": "0.1.0",
+  "id": "driver-wled",
+  "version": "0.1.1",
   "contractVersion": "1.5",
   "entryPoint": "FocusRgb.Driver.Wled.dll",
   "operatingSystems": ["windows"],
@@ -9,5 +9,5 @@
   "roles": ["driver"],
   "resources": ["network.lan"],
   "license": "MIT",
-  "source": "https://github.com/FocusRGB/FocusRGB-Driver-Strip-WLED"
+  "source": "https://github.com/FocusRGB/FocusRGB-Driver-WLED"
 }

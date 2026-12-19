@@ -16,7 +16,7 @@ function Write-Checksums($files, $path) {
 $files = Get-ChildItem $publish -File | Where-Object { $_.Extension -in '.dll','.json' -or $_.Name -eq 'LICENSE' }
 $sums = Join-Path $publish 'SHA256SUMS'
 Write-Checksums $files.FullName $sums
-$zip = Join-Path $root 'FocusRGB-Driver-Strip-WLED.zip'
+$zip = Join-Path $root 'FocusRGB-Driver-WLED.zip'
 Compress-Archive -LiteralPath ($files.FullName + @($sums)) -DestinationPath $zip -Force
 
 $manifest = Join-Path $publish 'focusrgb-plugin.json'
@@ -29,7 +29,9 @@ try {
     }
     $plugin = Get-Content $manifest -Raw | ConvertFrom-Json
     $settings = Get-Content "$publish/focusrgb-settings.schema.json" -Raw | ConvertFrom-Json
-    if ($plugin.id -cne 'driver-strip-wled' -or $plugin.contractVersion -cne '1.5' -or $plugin.schemaVersion -ne 1 -or
+    if ($plugin.id -cne 'driver-wled' -or $plugin.version -cne '0.1.1' -or
+        $plugin.source -cne 'https://github.com/FocusRGB/FocusRGB-Driver-WLED' -or
+        $plugin.contractVersion -cne '1.5' -or $plugin.schemaVersion -ne 1 -or
         ($plugin.roles -join ',') -cne 'driver' -or ($plugin.resources -join ',') -cne 'network.lan' -or
         ($plugin.operatingSystems -join ',') -cne 'windows' -or ($plugin.architectures -join ',') -cne 'x64,arm64' -or
         $plugin.license -cne 'MIT' -or !$archive.GetEntry($plugin.entryPoint) -or

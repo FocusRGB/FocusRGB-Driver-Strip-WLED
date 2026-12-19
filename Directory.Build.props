@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <OutputType>Exe</OutputType>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Amin Javan</Authors>
     <Company>Devantix</Company>
     <Copyright>Copyright (c) 2026 Devantix</Copyright>
